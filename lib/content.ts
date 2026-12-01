@@ -38,6 +38,9 @@ export const profile = {
   availability: "Open to AI engineering and backend roles",
   email: "sharmasatyam1603@gmail.com",
   siteUrl: "https://satyamdev803.github.io",
+  intro:
+    "I'm a Founding AI Engineer at técrave in Mumbai. I lead the engineering team behind an AI voice interviewer that has run 4,500+ interviews for 20+ enterprise clients, and I research how a voice AI can pick up a dropped call where it left off.",
+  now: "Leading the engineering team at técrave, and writing up duplexresume as a preprint.",
 };
 
 export const highlights: Highlight[] = [
@@ -79,15 +82,16 @@ export const experience: Role[] = [
   },
 ];
 
+export const research: Project = {
+  title: "duplexresume",
+  tagline: "Resuming dropped voice AI conversations",
+  description:
+    "Saves a voice AI's working memory (its KV cache) when a call drops and restores it on reconnect, on an open-source 7-billion-parameter speech AI (NVIDIA PersonaPlex). Reconnects in 31 ms instead of 677 ms (about 20 times faster), and 0 of 154 restored sessions greeted the user again (vs 97 of 100 restarts), across 333 test interviews in 7 experiments on NVIDIA A100 GPUs (21 GPU-hours), also in a new process and on a second GPU machine.",
+  tech: ["PyTorch", "CUDA graphs", "KV cache", "NVIDIA A100"],
+  githubUrl: "https://github.com/SatyamDev803/duplexresume",
+};
+
 export const projects: Project[] = [
-  {
-    title: "duplexresume",
-    tagline: "Resuming dropped voice AI conversations",
-    description:
-      "Saves a voice AI's working memory (its KV cache) when a call drops and restores it on reconnect, on an open-source 7-billion-parameter speech AI (NVIDIA PersonaPlex). Reconnects in 31 ms instead of 677 ms (about 20 times faster), and 0 of 154 restored sessions greeted the user again (vs 97 of 100 restarts), across 333 test interviews in 7 experiments on NVIDIA A100 GPUs (21 GPU-hours), also in a new process and on a second GPU machine.",
-    tech: ["PyTorch", "CUDA graphs", "KV cache", "NVIDIA A100"],
-    githubUrl: "https://github.com/SatyamDev803/duplexresume",
-  },
   {
     title: "meridian",
     tagline: "Market maker for BTCUSD perpetuals",

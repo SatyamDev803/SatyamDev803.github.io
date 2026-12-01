@@ -1,8 +1,14 @@
-"use client";
-
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
 
+import {
+  Hanko,
+  CraneOnPine,
+  PineBranch,
+  PineTree,
+  PineWithTanzaku,
+} from "@/components/inkArt";
+import { SectionHead } from "@/components/sectionHead";
+import { SiteHeader } from "@/components/siteHeader";
 import {
   education,
   experience,
@@ -11,303 +17,384 @@ import {
   links,
   profile,
   projects,
+  research,
   skillGroups,
 } from "@/lib/content";
 
-const SECTIONS = ["intro", "work", "projects", "hackathons", "education", "connect"] as const;
+const INDEX = [
+  { id: "work", en: "Work", note: "What I build" },
+  { id: "research", en: "Research", note: "Dropped voice AI calls" },
+  { id: "projects", en: "Projects", note: "Things I made" },
+  { id: "hackathons", en: "Hackathons", note: "Prizes and placings" },
+  { id: "education", en: "Education", note: "Degree and skills" },
+  { id: "contact", en: "Contact", note: "Get in touch" },
+] as const;
 
-const chip =
-  "px-3 py-1 text-xs border border-border rounded-full hover:border-muted-foreground/50 transition-colors duration-300";
-
-function GitHubIcon() {
-  return (
-    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        fillRule="evenodd"
-        d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.168 6.839 9.492.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.378.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.942.359.308.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z"
-        clipRule="evenodd"
-      />
-    </svg>
-  );
-}
+const sectionClass = "scroll-mt-6 py-16 sm:py-24";
+const textLink =
+  "label-tracked inline-flex items-center gap-2 border-b border-foreground pb-1 transition-colors duration-300 hover:border-shu hover:text-shu";
 
 export default function Home() {
-  const [isDark, setIsDark] = useState(true);
-  const [activeSection, setActiveSection] = useState("");
-  const sectionsRef = useRef<(HTMLElement | null)[]>([]);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", isDark);
-  }, [isDark]);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("animate-fade-in-up");
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" },
-    );
-    sectionsRef.current.forEach((section) => section && observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
-
-  const register = (index: number) => (el: HTMLElement | null) => {
-    sectionsRef.current[index] = el;
-  };
-
   return (
-    <div className="min-h-screen bg-background text-foreground relative overflow-x-hidden">
-      <nav className="fixed left-8 top-1/2 -translate-y-1/2 z-10 hidden lg:block" aria-label="Sections">
-        <div className="flex flex-col gap-4">
-          {SECTIONS.map((section) => (
-            <button
-              key={section}
-              onClick={() => document.getElementById(section)?.scrollIntoView({ behavior: "smooth" })}
-              className={`w-2 h-8 rounded-full transition-all duration-500 ${
-                activeSection === section ? "bg-foreground" : "bg-muted-foreground/30 hover:bg-muted-foreground/60"
-              }`}
-              aria-label={`Go to ${section}`}
-            />
-          ))}
-        </div>
-      </nav>
+    <div className="mx-auto min-h-screen max-w-6xl px-4 sm:px-8">
+      <SiteHeader />
 
-      <main className="max-w-4xl mx-auto px-4 sm:px-8 lg:px-16">
-        {/* Intro */}
-        <header
-          id="intro"
-          ref={register(0)}
-          className="min-h-screen flex items-start sm:items-center pt-28 pb-16 sm:py-0 opacity-0"
+      <main id="top">
+        {/* Introduction */}
+        <section
+          aria-labelledby="intro-heading"
+          className="grid gap-4 lg:grid-cols-12 lg:gap-6"
         >
-          <div className="grid lg:grid-cols-5 gap-12 sm:gap-16 w-full">
-            <div className="lg:col-span-3 space-y-6 sm:space-y-8">
-              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-light tracking-tight">
-                {profile.firstName}
-                <br />
-                <span className="text-muted-foreground">{profile.lastName}</span>
-              </h1>
-              <div className="space-y-6 max-w-md">
-                <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed">
-                  <span className="text-foreground">{profile.title}.</span> {profile.tagline}
-                </p>
-                <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 text-sm text-muted-foreground">
-                  <div className="flex items-center gap-2">
-                    <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" aria-hidden="true" />
-                    {profile.availability}
-                  </div>
-                  <div>{profile.location}</div>
-                </div>
-              </div>
-            </div>
-            <div className="lg:col-span-2 flex flex-col justify-end gap-4 mt-4 lg:mt-0">
-              {highlights.map((h) => (
-                <div key={h.label} className="p-4 border border-border rounded-lg">
-                  <div className="text-2xl sm:text-3xl font-light">{h.value}</div>
-                  <div className="text-sm text-muted-foreground">{h.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </header>
+          <div className="sheet p-6 sm:p-10 lg:col-span-7 lg:p-12">
+            <p className="kicker">Introduction</p>
+            <div className="rule" />
+            <p className="label-tracked mt-8">Hello world</p>
+            <h1
+              id="intro-heading"
+              className="mt-4 font-sans text-[2.5rem] font-black leading-[0.98] tracking-[-0.035em] sm:text-6xl lg:text-[4.25rem]"
+            >
+              {profile.tagline}
+              <sup className="ml-2 align-super font-serif text-base font-normal tracking-normal text-muted-foreground">
+                0
+              </sup>
+            </h1>
+            <p className="mt-8 max-w-xl text-[1.05rem] leading-[1.8]">
+              {profile.intro}
+            </p>
 
-        {/* Experience */}
-        <section id="work" ref={register(1)} className="py-20 sm:py-32 opacity-0">
-          <div className="space-y-12 sm:space-y-16">
-            <h2 className="text-3xl sm:text-4xl font-light">Experience</h2>
-            {experience.map((role) => (
-              <div key={role.company} className="space-y-8">
-                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
-                  <div>
-                    <h3 className="text-xl sm:text-2xl font-medium">{role.title}</h3>
-                    <div className="text-muted-foreground">{role.company}</div>
+            <ul className="mt-10 grid gap-6 border-t border-border pt-6 sm:grid-cols-3">
+              {highlights.map((h) => (
+                <li key={h.label}>
+                  <div className="font-sans text-2xl font-bold tracking-tight">
+                    {h.value}
                   </div>
-                  <div className="text-sm text-muted-foreground font-mono sm:text-right">
-                    <div>{role.period}</div>
-                    <div>{role.location}</div>
+                  <div className="mt-1 text-sm leading-snug text-muted-foreground">
+                    {h.label}
                   </div>
-                </div>
-                <p className="text-muted-foreground">{role.summary}</p>
-                {role.clients.map((c) => (
-                  <div key={c.client} className="space-y-4">
-                    <div className="text-sm font-mono text-muted-foreground">Client: {c.client}</div>
-                    <ul className="space-y-3">
-                      {c.bullets.map((b) => (
-                        <li key={b} className="flex gap-3 text-muted-foreground leading-relaxed">
-                          <span className="mt-2.5 w-1 h-1 shrink-0 rounded-full bg-muted-foreground" aria-hidden="true" />
+                </li>
+              ))}
+            </ul>
+
+            <nav aria-label="Sections" className="mt-12">
+              <ol className="border-t border-border">
+                {INDEX.map((item, i) => (
+                  <li key={item.id} className="border-b border-border">
+                    <a
+                      href={`#${item.id}`}
+                      className="group flex items-baseline gap-3 px-1 py-4 sm:gap-5"
+                    >
+                      <span className="text-xl transition-colors duration-300 group-hover:text-shu sm:text-2xl">
+                        {item.en}
+                      </span>
+                      <span className="label-tracked hidden text-muted-foreground sm:inline">
+                        {item.note}
+                      </span>
+                      <span className="ml-auto w-4 text-right text-sm">
+                        {i + 1}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          </div>
+
+          <aside className="grid content-start gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1 lg:gap-6">
+            <div className="sheet relative flex aspect-[5/4] items-center justify-center sm:aspect-square lg:aspect-[4/5]">
+              <CraneOnPine className="w-3/5 sm:w-3/4" />
+              <p className="vertical label-tracked absolute right-4 top-5 text-muted-foreground sm:right-6 sm:top-7">
+                Satyam Sharma
+              </p>
+              <p className="label-tracked absolute bottom-5 left-5 text-muted-foreground sm:bottom-7 sm:left-7">
+                Mumbai, India
+              </p>
+            </div>
+            <div className="panel-sage flex flex-col justify-between gap-6 p-6 sm:p-8">
+              <p className="kicker text-foreground/70">Now</p>
+              <p className="text-lg italic leading-relaxed">
+                &ldquo;{profile.now}&rdquo;
+              </p>
+              <a
+                href={`mailto:${profile.email}`}
+                className={`${textLink} self-start`}
+              >
+                Write to me <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </aside>
+        </section>
+
+        {/* Work */}
+        <section id="work" className={sectionClass}>
+          <SectionHead index={1} title="Work" kicker="What I build" />
+          {experience.map((role) => (
+            <article key={role.company} className="space-y-6">
+              <div className="flex flex-col gap-2 border-b border-border pb-4 sm:flex-row sm:items-baseline sm:justify-between">
+                <h3 className="text-2xl sm:text-3xl">
+                  {role.title}{" "}
+                  <span className="text-muted-foreground">
+                    at {role.company}
+                  </span>
+                </h3>
+                <p className="label-tracked text-muted-foreground">
+                  {role.period} · {role.location}
+                </p>
+              </div>
+              <p className="text-muted-foreground">{role.summary}</p>
+              <div className="grid items-start gap-4 lg:grid-cols-5 lg:gap-6">
+                {role.clients.map((c, i) => (
+                  <div
+                    key={c.client}
+                    className={`p-6 sm:p-8 ${i === 0 ? "panel lg:col-span-3" : "panel-sage lg:col-span-2"}`}
+                  >
+                    <p className="label-tracked text-muted-foreground">
+                      Client
+                    </p>
+                    <h4 className="mt-1 text-xl sm:text-2xl">{c.client}</h4>
+                    <ol className="mt-6 space-y-4">
+                      {c.bullets.map((b, j) => (
+                        <li
+                          key={b}
+                          className="grid grid-cols-[1.75rem_1fr] gap-2 text-[0.95rem] leading-relaxed"
+                        >
+                          <span className="pt-1 font-sans text-[0.7rem] font-bold text-muted-foreground">
+                            {String(j + 1).padStart(2, "0")}
+                          </span>
                           <span>{b}</span>
                         </li>
                       ))}
-                    </ul>
+                    </ol>
                   </div>
                 ))}
               </div>
-            ))}
+            </article>
+          ))}
+        </section>
+
+        {/* Research */}
+        <section id="research" className={sectionClass}>
+          <SectionHead
+            index={2}
+            title="Research"
+            kicker="Independent research"
+          />
+          <div className="grid gap-4 lg:grid-cols-12 lg:gap-6">
+            <div className="panel-sage p-6 sm:p-10 lg:col-span-7">
+              <p className="label-tracked text-muted-foreground">
+                {research.tagline}
+              </p>
+              <h3 className="mt-2 text-3xl sm:text-4xl">{research.title}</h3>
+              <p className="mt-6 leading-[1.8]">{research.description}</p>
+              <p className="mt-6 text-sm text-muted-foreground">
+                {research.tech.join(" · ")}
+              </p>
+              <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4">
+                <Link href="/blog/duplexresume/" className={textLink}>
+                  Read the write-up <span aria-hidden="true">→</span>
+                </Link>
+                <a
+                  href={research.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={textLink}
+                >
+                  Code and preprint <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+            <div className="sheet flex min-h-64 items-center justify-center p-6 sm:p-10 lg:col-span-5">
+              <PineWithTanzaku className="w-full max-w-sm" />
+            </div>
           </div>
         </section>
 
         {/* Projects */}
-        <section id="projects" ref={register(2)} className="py-20 sm:py-32 opacity-0">
-          <div className="space-y-12 sm:space-y-16">
-            <h2 className="text-3xl sm:text-4xl font-light">Projects</h2>
-            <div className="grid sm:grid-cols-2 gap-6">
-              {projects.map((p) => (
-                <article
-                  key={p.title}
-                  className="p-6 border border-border rounded-lg hover:border-muted-foreground/50 transition-colors duration-300 flex flex-col gap-4"
+        <section id="projects" className={sectionClass}>
+          <SectionHead index={3} title="Projects" kicker="Things I made" />
+          <div className="grid gap-4 sm:grid-cols-2 lg:gap-6">
+            {projects.map((p) => (
+              <article
+                key={p.title}
+                className="sheet flex flex-col gap-4 p-6 sm:p-8"
+              >
+                <p className="label-tracked text-muted-foreground">
+                  {p.tagline}
+                </p>
+                <h3 className="text-2xl">{p.title}</h3>
+                <p className="flex-1 leading-relaxed text-foreground/85">
+                  {p.description}
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  {p.tech.join(" · ")}
+                </p>
+                <a
+                  href={p.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${textLink} self-start`}
+                  aria-label={`${p.title} on GitHub`}
                 >
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <h3 className="text-lg font-medium">{p.title}</h3>
-                      <div className="text-sm text-muted-foreground">{p.tagline}</div>
-                    </div>
-                    <a
-                      href={p.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-muted-foreground hover:text-foreground transition-colors duration-300 p-1"
-                      aria-label={`${p.title} on GitHub`}
-                    >
-                      <GitHubIcon />
-                    </a>
-                  </div>
-                  <p className="text-muted-foreground leading-relaxed flex-1">{p.description}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {p.tech.map((t) => (
-                      <span key={t} className="px-3 py-1 text-xs border border-border rounded-full bg-muted/50">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </article>
-              ))}
-            </div>
+                  GitHub <span aria-hidden="true">→</span>
+                </a>
+              </article>
+            ))}
           </div>
         </section>
 
         {/* Hackathons */}
-        <section id="hackathons" ref={register(3)} className="py-20 sm:py-32 opacity-0">
-          <div className="space-y-12">
-            <h2 className="text-3xl sm:text-4xl font-light">Hackathons</h2>
-            <ul className="divide-y divide-border border-y border-border">
-              {hackathons.map((h) => (
-                <li key={h.event} className="py-5 grid sm:grid-cols-3 gap-1 sm:gap-6">
-                  <div className="font-medium">{h.event}</div>
-                  <div className="text-muted-foreground">
+        <section id="hackathons" className={sectionClass}>
+          <SectionHead
+            index={4}
+            title="Hackathons"
+            kicker="Prizes and placings"
+          />
+          <div className="grid items-start gap-6 lg:grid-cols-12">
+            <ol className="border-t border-border lg:col-span-8">
+              {hackathons.map((h, i) => (
+                <li
+                  key={h.event}
+                  className="grid grid-cols-[1.75rem_1fr] gap-x-2 gap-y-1 border-b border-border py-5 sm:grid-cols-[2.5rem_1fr_1fr_1fr] sm:gap-x-6"
+                >
+                  <span className="pt-1 font-sans text-[0.7rem] font-bold text-muted-foreground">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="text-lg">{h.event}</span>
+                  <span className="col-start-2 text-muted-foreground sm:col-start-auto">
                     {h.url ? (
                       <a
                         href={h.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="underline underline-offset-4 hover:text-foreground"
+                        className="underline decoration-border underline-offset-4 transition-colors hover:text-foreground hover:decoration-shu"
                       >
                         {h.project}
                       </a>
                     ) : (
                       h.project
                     )}
-                  </div>
-                  <div className="text-muted-foreground">{h.result}</div>
+                  </span>
+                  <span className="col-start-2 sm:col-start-auto">
+                    {h.result}
+                  </span>
                 </li>
               ))}
-            </ul>
+            </ol>
+            <div className="sheet flex aspect-[4/3] items-center justify-center p-6 sm:aspect-[16/9] lg:col-span-4 lg:aspect-[4/5]">
+              <PineTree className="h-full max-h-72 w-auto" />
+            </div>
           </div>
         </section>
 
         {/* Education and skills */}
-        <section id="education" ref={register(4)} className="py-20 sm:py-32 opacity-0">
-          <div className="grid lg:grid-cols-2 gap-12 sm:gap-16">
-            <div className="space-y-6">
-              <h2 className="text-3xl sm:text-4xl font-light">Education</h2>
-              <div className="space-y-2">
-                <h3 className="text-xl font-medium">{education.degree}</h3>
-                <div className="text-muted-foreground">{education.school}</div>
-                <div className="text-sm text-muted-foreground font-mono">{education.period}</div>
-                <div className="text-sm text-muted-foreground">{education.grade}</div>
+        <section id="education" className={sectionClass}>
+          <SectionHead index={5} title="Education" kicker="Degree and skills" />
+          <div className="grid gap-4 lg:grid-cols-2 lg:gap-6">
+            <div className="grid content-start gap-4 lg:gap-6">
+              <div className="panel p-6 sm:p-10">
+                <h3 className="text-2xl sm:text-3xl">{education.degree}</h3>
+                <p className="mt-2 text-muted-foreground">{education.school}</p>
+                <p className="label-tracked mt-4 text-muted-foreground">
+                  {education.period}
+                </p>
+                <p className="mt-2">{education.grade}</p>
+                <p className="label-tracked mt-8 text-muted-foreground">
+                  Coursework
+                </p>
+                <p className="mt-2 leading-relaxed">
+                  {education.coursework.join(" / ")}
+                </p>
               </div>
-              <div className="space-y-3">
-                <div className="text-sm text-muted-foreground font-mono">Coursework</div>
-                <div className="flex flex-wrap gap-2">
-                  {education.coursework.map((c) => (
-                    <span key={c} className={chip}>
-                      {c}
-                    </span>
-                  ))}
-                </div>
+              <div className="sheet flex items-center justify-center p-6 sm:p-10">
+                <PineBranch className="w-full max-w-md" />
               </div>
             </div>
-            <div className="space-y-6">
-              <h2 className="text-3xl sm:text-4xl font-light">Skills</h2>
-              {skillGroups.map((g) => (
-                <div key={g.name} className="space-y-3">
-                  <div className="text-sm text-muted-foreground font-mono">{g.name}</div>
-                  <div className="flex flex-wrap gap-2">
-                    {g.skills.map((s) => (
-                      <span key={s} className={chip}>
-                        {s}
-                      </span>
-                    ))}
+            <div className="sheet p-6 sm:p-10">
+              <dl className="space-y-6">
+                {skillGroups.map((g) => (
+                  <div key={g.name}>
+                    <dt className="label-tracked text-muted-foreground">
+                      {g.name}
+                    </dt>
+                    <dd className="mt-2 leading-relaxed">
+                      {g.skills.join(", ")}
+                    </dd>
                   </div>
-                </div>
-              ))}
+                ))}
+              </dl>
             </div>
           </div>
         </section>
 
-        {/* Connect */}
-        <section id="connect" ref={register(5)} className="py-20 sm:py-32 opacity-0">
-          <div className="grid lg:grid-cols-2 gap-12 sm:gap-16">
-            <div className="space-y-6">
-              <h2 className="text-3xl sm:text-4xl font-light">Let&apos;s talk</h2>
-              <p className="text-lg text-muted-foreground leading-relaxed">{profile.availability}.</p>
+        {/* Contact */}
+        <section id="contact" className={sectionClass}>
+          <SectionHead index={6} title="Contact" kicker="Get in touch" />
+          <div className="grid gap-4 lg:grid-cols-12 lg:gap-6">
+            <div className="panel-sage flex flex-col justify-between gap-10 p-6 sm:p-10 lg:col-span-5">
+              <Hanko className="w-20 sm:w-24" />
+              <div className="space-y-2">
+                <p className="label-tracked text-muted-foreground">Based in</p>
+                <p className="text-2xl">{profile.location}</p>
+                <p className="text-muted-foreground">
+                  India Standard Time, UTC+5:30
+                </p>
+              </div>
+            </div>
+            <div className="sheet p-6 sm:p-10 lg:col-span-7">
+              <p className="label-tracked text-muted-foreground">
+                Work with me
+              </p>
+              <p className="mt-2 text-2xl leading-snug sm:text-3xl">
+                {profile.availability}.
+              </p>
               <a
                 href={`mailto:${profile.email}`}
-                className="inline-block text-base sm:text-lg break-all hover:text-muted-foreground transition-colors duration-300"
+                className="mt-8 inline-block break-all border-b-2 border-foreground pb-1 font-sans text-lg font-bold transition-colors hover:border-shu hover:text-shu sm:text-2xl"
               >
                 {profile.email}
               </a>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 content-start">
-              {links.map((l) => (
-                <a
-                  key={l.name}
-                  href={l.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-4 border border-border rounded-lg hover:border-muted-foreground/50 transition-colors duration-300"
-                >
-                  <div>{l.name}</div>
-                  <div className="text-sm text-muted-foreground">{l.handle}</div>
-                </a>
-              ))}
-              <Link
-                href="/blog/"
-                className="p-4 border border-border rounded-lg hover:border-muted-foreground/50 transition-colors duration-300"
-              >
-                <div>Writing</div>
-                <div className="text-sm text-muted-foreground">Notes on what I build</div>
-              </Link>
+              <ul className="mt-10 border-t border-border">
+                {links.map((l) => (
+                  <li key={l.name} className="border-b border-border">
+                    <a
+                      href={l.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-baseline gap-4 py-4"
+                    >
+                      <span className="text-xl transition-colors group-hover:text-shu">
+                        {l.name}
+                      </span>
+                      <span className="ml-auto text-sm text-muted-foreground">
+                        {l.handle}
+                      </span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </li>
+                ))}
+                <li className="border-b border-border">
+                  <Link
+                    href="/blog/"
+                    className="group flex items-baseline gap-4 py-4"
+                  >
+                    <span className="text-xl transition-colors group-hover:text-shu">
+                      Writing
+                    </span>
+                    <span className="ml-auto text-sm text-muted-foreground">
+                      Notes on what I build
+                    </span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </li>
+              </ul>
             </div>
           </div>
         </section>
-
-        <footer className="py-12 sm:py-16 border-t border-border">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
-            <div className="text-sm text-muted-foreground">© {new Date().getFullYear()} Satyam Sharma</div>
-            <button
-              onClick={() => setIsDark(!isDark)}
-              className="px-3 py-2 text-sm rounded-lg border border-border text-muted-foreground hover:text-foreground hover:border-muted-foreground/50 transition-colors duration-300"
-              aria-label="Toggle light and dark theme"
-            >
-              {isDark ? "Light mode" : "Dark mode"}
-            </button>
-          </div>
-        </footer>
       </main>
+
+      <footer className="flex flex-col gap-3 border-t border-border py-10 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <p>© {new Date().getFullYear()} Satyam Sharma</p>
+        <p>Built in Mumbai</p>
+      </footer>
     </div>
   );
 }
