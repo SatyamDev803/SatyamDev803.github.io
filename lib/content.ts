@@ -58,12 +58,13 @@ export const experience: Role[] = [
         client: "aperture (AI interview platform)",
         bullets: [
           "Lead the engineering team building an AI voice interviewer that companies use to screen candidates; the platform has run 4,500+ interviews for 20+ enterprise clients, with each server sized for 100 live interviews at once.",
-          "Kept 99.8% of started interviews running to the end by building automatic recovery for when the connection to the AI model (Gemini Live on Google Vertex AI) drops or stalls, and by tuning how the AI detects that a candidate has finished speaking.",
-          "Kept long interviews within the AI model's memory limit by halving the conversation history the AI keeps (104K to 52K tokens) and moving to a fresh session before the provider cuts it off.",
+          "Kept 99.8% of started interviews running to the end by building automatic recovery for when the connection to the AI model (Gemini Live on Google Vertex AI) drops or stalls.",
+          "Built the production AWS setup as code with Terraform: a load-balanced, auto-scaling app cluster with database alarms, daily backups and encryption keys, audit logging, threat detection in 3 regions, and deploys from GitHub with no stored passwords.",
           "Made the AI interviewer follow the interview plan reliably by letting the model trigger 4 actions itself through LLM function calling, and blocked off-topic or manipulative requests with 28 safety rules.",
-          "Built automatic scoring of every interview with OpenAI (find the evidence in each answer, then score it on a STAR rubric) and tracked the AI cost of every interview by audio and text use.",
-          "Raised the share of interviews with a saved recording from 74% to 99% with an audio pipeline that saves each recording in the browser, uploads it safely to AWS S3 and converts it with AWS Lambda and FFmpeg, and fixed a bug that was silently losing recordings, with no repeat since.",
-          "Moved the platform from MySQL to PostgreSQL, let candidates rejoin within 90 seconds after a dropped connection, and cut release time from 10-12 to 5.6 minutes by leading a rework of the Docker builds.",
+          "Built automatic scoring of every interview (evidence first, then a STAR rubric) and made every AI task fail over across providers (Gemini, Anthropic, DeepSeek), so an outage never costs a candidate their score; tracked each interview's AI cost.",
+          "Raised the share of interviews with a saved recording from 74% to 99% with an audio pipeline that saves each recording in the browser, uploads it safely to AWS S3 and converts it with AWS Lambda and FFmpeg, and fixed a bug that was silently losing recordings.",
+          "Moved the platform from MySQL to PostgreSQL and let candidates rejoin an interview within 90 seconds after a dropped connection.",
+          "Set up alerts that page the on-call engineer only for real outages (45 alert rules, PagerDuty), and made releases faster and safer: 10-12 down to 5.6 minutes, code scanning on every change, deploys gated on tests with automatic rollback, and secrets in HashiCorp Vault.",
         ],
       },
       {
@@ -83,7 +84,7 @@ export const projects: Project[] = [
     title: "duplexresume",
     tagline: "Resuming dropped voice AI conversations",
     description:
-      "Saves a voice AI's working memory (its KV cache) when a call drops and restores it on reconnect, on an open-source 7-billion-parameter speech AI (NVIDIA PersonaPlex). Reconnects in 31 ms instead of 677 ms (about 20 times faster), and 0 of 154 restored sessions greeted the user again (vs 97 of 100 restarts), across 333 sessions on NVIDIA A100 GPUs.",
+      "Saves a voice AI's working memory (its KV cache) when a call drops and restores it on reconnect, on an open-source 7-billion-parameter speech AI (NVIDIA PersonaPlex). Reconnects in 31 ms instead of 677 ms (about 20 times faster), and 0 of 154 restored sessions greeted the user again (vs 97 of 100 restarts), across 333 test interviews in 7 experiments on NVIDIA A100 GPUs (21 GPU-hours), also in a new process and on a second GPU machine.",
     tech: ["PyTorch", "CUDA graphs", "KV cache", "NVIDIA A100"],
     githubUrl: "https://github.com/SatyamDev803/duplexresume",
   },
@@ -176,11 +177,11 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     name: "Cloud and Infra",
-    skills: ["AWS (EC2, Lambda, S3, SSM)", "Terraform", "Docker", "Nginx", "HashiCorp Vault", "GitHub Actions", "Linux"],
+    skills: ["AWS (EC2, Lambda, S3, RDS, SSM)", "Terraform", "Docker", "Nginx", "HashiCorp Vault", "GitHub Actions", "Linux"],
   },
   {
     name: "Real-time and Observability",
-    skills: ["WebSockets", "Web Audio API / AudioWorklet", "FFmpeg", "Prometheus", "Grafana", "Loki"],
+    skills: ["WebSockets", "Web Audio API / AudioWorklet", "FFmpeg", "Prometheus", "Grafana", "Loki", "PagerDuty"],
   },
 ];
 
