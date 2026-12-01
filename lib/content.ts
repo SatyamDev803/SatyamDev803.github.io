@@ -57,7 +57,7 @@ export const experience: Role[] = [
       {
         client: "aperture (AI interview platform)",
         bullets: [
-          "Lead a 4-engineer team building an AI voice interviewer that companies use to screen candidates; the platform has run 4,500+ interviews for 20+ enterprise clients, with each server sized for 100 live interviews at once.",
+          "Lead the engineering team building an AI voice interviewer that companies use to screen candidates; the platform has run 4,500+ interviews for 20+ enterprise clients, with each server sized for 100 live interviews at once.",
           "Kept 99.8% of started interviews running to the end by building automatic recovery for when the connection to the AI model (Gemini Live on Google Vertex AI) drops or stalls, and by tuning how the AI detects that a candidate has finished speaking.",
           "Kept long interviews within the AI model's memory limit by trimming the conversation context from 104K to 52K tokens and moving to a fresh session before the provider cuts it off.",
           "Made the AI interviewer follow the interview plan reliably by letting the model trigger 4 actions itself through LLM function calling, and blocked off-topic or manipulative requests with 28 safety rules.",
