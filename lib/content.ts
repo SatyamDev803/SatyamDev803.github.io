@@ -33,13 +33,15 @@ export const profile = {
   firstName: "Satyam",
   lastName: "Sharma",
   title: "Founding AI Engineer at técrave",
-  tagline: "I build real-time AI systems that hold up in production.",
+  tagline: "I build real-time voice AI, from the model to the cloud it runs on.",
   location: "Mumbai, India",
   availability: "Open to AI engineering and backend roles",
   email: "sharmasatyam1603@gmail.com",
   siteUrl: "https://satyamdev803.github.io",
   intro:
-    "I'm a Founding AI Engineer at técrave in Mumbai. I lead the engineering team behind an AI voice interviewer that has run 4,500+ interviews for 20+ enterprise clients, and I research how a voice AI can pick up a dropped call where it left off.",
+    "At técrave I lead the engineering team behind an AI voice interviewer that has run 4,500+ interviews for 20+ enterprise clients, and the AWS infrastructure it runs on. On my own, I research how a voice AI can pick up a dropped call where it left off.",
+  // Web copy of the job resume, built from the same source without the phone number.
+  resumeUrl: "/SatyamSharma.pdf",
   now: "Leading the engineering team at técrave, and writing up duplexresume as a preprint.",
 };
 

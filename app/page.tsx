@@ -33,6 +33,10 @@ const INDEX = [
 const sectionClass = "scroll-mt-6 py-16 sm:py-24";
 const textLink =
   "label-tracked inline-flex items-center gap-2 border-b border-foreground pb-1 transition-colors duration-300 hover:border-shu hover:text-shu";
+const buttonBase =
+  "inline-flex min-h-11 items-center justify-center gap-2 border px-5 py-2.5 font-sans text-sm font-bold tracking-wide transition-colors duration-300";
+const primaryButton = `${buttonBase} border-foreground bg-foreground text-background hover:border-shu hover:bg-shu`;
+const secondaryButton = `${buttonBase} border-foreground hover:border-shu hover:text-shu`;
 
 export default function Home() {
   return (
@@ -48,19 +52,48 @@ export default function Home() {
           <div className="sheet p-6 sm:p-10 lg:col-span-7 lg:p-12">
             <p className="kicker">Introduction</p>
             <div className="rule" />
-            <p className="label-tracked mt-8">Hello world</p>
+            <p className="label-tracked mt-8">
+              Founding AI Engineer · técrave, Mumbai
+            </p>
             <h1
               id="intro-heading"
-              className="mt-4 font-sans text-[2.5rem] font-black leading-[0.98] tracking-[-0.035em] sm:text-6xl lg:text-[4.25rem]"
+              className="mt-4 font-sans text-[2.75rem] font-black leading-[0.95] tracking-[-0.035em] sm:text-7xl lg:text-[5rem]"
             >
-              {profile.tagline}
-              <sup className="ml-2 align-super font-serif text-base font-normal tracking-normal text-muted-foreground">
-                0
-              </sup>
+              {profile.firstName} {profile.lastName}
             </h1>
-            <p className="mt-8 max-w-xl text-[1.05rem] leading-[1.8]">
+            <p className="mt-6 max-w-xl text-2xl leading-snug sm:text-[1.75rem]">
+              {profile.tagline}
+            </p>
+            <p className="mt-6 max-w-xl text-[1.05rem] leading-[1.8] text-foreground/85">
               {profile.intro}
             </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href={profile.resumeUrl}
+                download="SatyamSharma.pdf"
+                className={primaryButton}
+              >
+                Download résumé <span aria-hidden="true">↓</span>
+              </a>
+              <a href={`mailto:${profile.email}`} className={secondaryButton}>
+                Email me
+              </a>
+            </div>
+            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+              {links.map((l) => (
+                <li key={l.name}>
+                  <a
+                    href={l.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={textLink}
+                  >
+                    {l.name} <span aria-hidden="true">→</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
 
             <ul className="mt-10 grid gap-6 border-t border-border pt-6 sm:grid-cols-3">
               {highlights.map((h) => (
@@ -384,6 +417,21 @@ export default function Home() {
                     </span>
                     <span aria-hidden="true">→</span>
                   </Link>
+                </li>
+                <li className="border-b border-border">
+                  <a
+                    href={profile.resumeUrl}
+                    download="SatyamSharma.pdf"
+                    className="group flex items-baseline gap-4 py-4"
+                  >
+                    <span className="text-xl transition-colors group-hover:text-shu">
+                      Résumé
+                    </span>
+                    <span className="ml-auto text-sm text-muted-foreground">
+                      PDF, one page
+                    </span>
+                    <span aria-hidden="true">↓</span>
+                  </a>
                 </li>
               </ul>
             </div>
