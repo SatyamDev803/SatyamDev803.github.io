@@ -43,7 +43,7 @@ export const profile = {
 export const highlights: Highlight[] = [
   { value: "99.8%", label: "of started interviews complete" },
   { value: "74% → 99%", label: "of interviews with a stored recording" },
-  { value: "20+", label: "enterprise clients on the platform" },
+  { value: "4,500+", label: "interviews for 20+ enterprise clients" },
 ];
 
 export const experience: Role[] = [
@@ -57,20 +57,21 @@ export const experience: Role[] = [
       {
         client: "aperture (AI interview platform)",
         bullets: [
-          "Core engineer on the production platform (15,000+ candidates, 20+ enterprise clients): FastAPI/WebSocket backend, Next.js frontend, designed for 100 concurrent interviews per server.",
-          "Designed the real-time voice session layer on Gemini Live: VAD tuning, session rotation and a recovery-ladder state machine (10s re-nudge, 40s fresh session, 120s fail-out); 99.8% of started interviews completed.",
-          "Replaced keyword matching with 4 LLM tool calls for interview control; built a two-pass evaluation engine (evidence, then STAR scoring), 28 guardrail patterns and per-modality token costing.",
-          "Engineered a dual-path audio pipeline (noise-suppressed AudioWorklet stream to the model, crash-resilient IndexedDB and resumable S3 multipart recording); stored recordings rose from 74% to 99% of interviews.",
-          "Built an S3, Lambda, FFmpeg transcode pipeline with idempotent retries and a 5-minute reconciliation sweep; fixed a silent recording-loss incident by replacing an HTTP callback with an S3 handoff.",
-          "Shipped the candidate practice product, Ashby ATS write-back and SSRF-safe job import; migrated MySQL to PostgreSQL with drain-aware zero-downtime deploys.",
-          "Co-built identity verification (KYC) and owned its policy layer.",
+          "Lead a 4-engineer team building an AI voice interviewer that companies use to screen candidates; the platform has run 4,500+ interviews for 20+ enterprise clients, with each server sized for 100 live interviews at once.",
+          "Kept 99.8% of started interviews running to the end by building automatic recovery for when the connection to the AI model (Gemini Live on Google Vertex AI) drops or stalls, and by tuning how the AI detects that a candidate has finished speaking.",
+          "Kept long interviews within the AI model's memory limit by trimming the conversation context from 104K to 52K tokens and moving to a fresh session before the provider cuts it off.",
+          "Made the AI interviewer follow the interview plan reliably by letting the model trigger 4 actions itself through LLM function calling, and blocked off-topic or manipulative requests with 28 safety rules.",
+          "Built automatic scoring of every interview with OpenAI (find the evidence in each answer, then score it on a STAR rubric) and tracked the AI cost of every interview by audio and text use.",
+          "Raised the share of interviews with a saved recording from 74% to 99% with an audio pipeline that saves the recording in the browser, uploads it to AWS S3 in resumable parts and converts it with AWS Lambda and FFmpeg; ended a silent recording-loss bug by replacing an HTTP callback with a direct S3 handoff.",
+          "Moved the platform from MySQL to PostgreSQL, let candidates rejoin within 90 seconds after a dropped connection, and cut release time from 10-12 to 5.6 minutes by leading a rework of the Docker builds.",
         ],
       },
       {
         client: "Krishna Studio",
         bullets: [
-          "Co-built a Django/DRF, PostgreSQL and Next.js platform with a billing ledger and 2,600+ backend tests.",
-          "Built the booking engine (Postgres exclusion constraint), Razorpay-webhook deposits, a WhatsApp job queue, LLM consultation summaries with prompt-injection fencing, and passwordless OTP auth.",
+          "Built the payments module for a live salon and bridal studio platform: Razorpay checkout, deposits and refunds, store credit and invoices, and a counter till that takes cash or UPI with a QR code and closes into a daily cash book; a repeated payment request never creates a second charge.",
+          "Built the booking engine: live availability across every stylist, three suggested times, and double-booking blocked in the database (Postgres exclusion constraint); extended it to multi-day weddings with deposits and a bride-facing portal.",
+          "Built role-based access with an audit log, passwordless and Google/Microsoft sign-in, WhatsApp and email updates for clients, staff and owners, an owner dashboard for revenue and utilization, and AI consultation summaries protected against prompt injection.",
         ],
       },
     ],
@@ -78,6 +79,14 @@ export const experience: Role[] = [
 ];
 
 export const projects: Project[] = [
+  {
+    title: "duplexresume",
+    tagline: "Resuming dropped voice AI conversations",
+    description:
+      "Saves a voice AI's working memory (its KV cache) when a call drops and restores it on reconnect, on NVIDIA PersonaPlex 7B. Reconnects in 31 ms instead of 677 ms, and 0 of 154 restored sessions greeted the user again (vs 97 of 100 restarts), across 333 sessions on NVIDIA A100 GPUs.",
+    tech: ["PyTorch", "CUDA graphs", "KV cache", "NVIDIA A100"],
+    githubUrl: "https://github.com/SatyamDev803/duplexresume",
+  },
   {
     title: "meridian",
     tagline: "Market maker for BTCUSD perpetuals",
