@@ -148,6 +148,11 @@ export const hackathons: Hackathon[] = [
     result: "5th place",
     url: "https://github.com/SatyamDev803/RedeemNow",
   },
+  {
+    event: "Monad Blitz Mumbai V3",
+    project: "Monad Agent Sessions",
+    result: "Prize",
+  },
   { event: "Monad Blitz Mumbai V2", project: "monad-id", result: "4th place" },
 ];
 
