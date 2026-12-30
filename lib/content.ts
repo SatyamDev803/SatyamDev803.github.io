@@ -74,8 +74,8 @@ export const experience: Role[] = [
       {
         client: "Krishna Studio",
         bullets: [
-          "Built the payments module for a live salon and bridal studio platform: Razorpay checkout, deposits and refunds, store credit and invoices, and a counter till that takes cash or UPI with a QR code and closes into a daily cash book; a repeated payment request never creates a second charge.",
-          "Built the booking engine: live availability across every stylist, three suggested times, and the database itself blocks double bookings; extended it to multi-day weddings with deposits and a bride-facing portal.",
+          "Co-built the payments module for a live salon and bridal studio platform: Razorpay checkout, deposits and refunds, store credit and invoices, and a counter till that takes cash or UPI with a QR code and closes into a daily cash book; a repeated payment request never creates a second charge.",
+          "Built the booking engine: live availability across every stylist, three suggested times, and the database itself blocks double bookings; extended it to multi-day weddings with a bridal client portal.",
           "Built role-based access with an audit log, passwordless and Google/Microsoft sign-in, WhatsApp and email updates for clients, staff and owners, an owner dashboard for revenue and utilization, and AI consultation summaries protected against prompt injection.",
         ],
       },
